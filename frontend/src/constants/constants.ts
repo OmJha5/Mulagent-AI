@@ -141,3 +141,65 @@ export const artifactMonacoOptions: NonNullable<EditorProps["options"]> = {
   renderLineHighlight: "none",
   tabSize: 2,
 };
+
+export interface IPlan {
+  id: "free" | "starter" | "pro";
+  name: string;
+  amount: number; // in INR
+  credits: number;
+  validityDays: number;
+  features: string[];
+}
+
+export type PlanId = IPlan["id"];
+
+export const planTierOrder: Record<string, number> = {
+  free: 0,
+  starter: 1,
+  pro: 2,
+};
+
+export const defaultPlans: IPlan[] = [
+  {
+    id: "free",
+    name: "Free",
+    amount: 0,
+    credits: 100,
+    validityDays: 30,
+    features: [
+      "100 Credits",
+      "Access to standard AI agents",
+      "Community Support",
+    ],
+  },
+  {
+    id: "starter",
+    name: "Starter",
+    amount: 199,
+    credits: 500,
+    validityDays: 30,
+    features: [
+      "500 Credits",
+      "Access to all AI agents",
+      "Priority Processing",
+      "Standard Support",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    amount: 499,
+    credits: 1000,
+    validityDays: 30,
+    features: [
+      "1000 Credits",
+      "Access to all AI agents",
+      "Highest Priority Processing",
+      "Dedicated Support",
+    ],
+  },
+];
+
+export const billingDrawerMotionConfig = {
+  duration: 0.25,
+} as const;

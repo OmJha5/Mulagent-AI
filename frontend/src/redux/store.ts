@@ -3,12 +3,14 @@ import { useDispatch, useSelector } from "react-redux";
 import userReducer from "./userSlice.ts";
 import conversationReducer from "./conversationSlice.ts";
 import messageReducer from "./messageSlice.ts";
+import billingReducer from "./billingSlice.ts";
 
 export const store = configureStore({
   reducer: {
     user: userReducer,
     conversation: conversationReducer,
     messages: messageReducer,
+    billing: billingReducer,
   },
 });
 

@@ -46,6 +46,14 @@ app.use(
   protect,
   createAuthenticatedProxy(process.env.AGENT_SERVICE_URL!),
 );
+// Public plans endpoint for visitors and pricing display
+app.get(
+  "/api/billing/plans",
+  proxy(process.env.BILLING_SERVICE_URL!, {
+    proxyReqPathResolver: () => "/plans",
+  }),
+);
+
 app.use(
   "/api/billing",
   protect,

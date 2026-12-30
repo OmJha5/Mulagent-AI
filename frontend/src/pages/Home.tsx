@@ -2,6 +2,7 @@ import Artifact from "@/components/Artifact";
 import ChatArea from "@/components/ChatArea";
 import { LoginPopup } from "@/components/LoginPopup";
 import Sidebar from "@/components/SideBar";
+import BillingDrawer from "@/components/BillingDrawer";
 import { useAppSelector } from "@/redux/store";
 
 function Home() {
@@ -16,6 +17,8 @@ function Home() {
       <Artifact />
 
       {!userData && <LoginPopup />}
+
+      <BillingDrawer />
     </div>
   );
 }

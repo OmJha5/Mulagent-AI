@@ -20,6 +20,7 @@ import {
 import { setArtifacts, setMessages } from "@/redux/messageSlice";
 import getMessages from "@/features/getMessages";
 import { setUserdata } from "@/redux/userSlice";
+import { openBillingDrawer } from "@/redux/billingSlice";
 import { getConversations } from "@/features/getConversations";
 import { createConversation } from "@/features/createConversations";
 import logOut from "@/features/logout";
@@ -110,6 +111,14 @@ function SideBar() {
           })}
         </div>
 
+        <button
+          title="Subscription & Billing"
+          onClick={() => dispatch(openBillingDrawer())}
+          className="flex items-center justify-center w-9 h-9 rounded-lg text-yellow-500 hover:bg-zinc-800 transition cursor-pointer mb-1"
+        >
+          <Coins size={18} />
+        </button>
+
         <div className="relative shrink-0">
           {userData?.avatar && !imageError ? (
             <img
@@ -162,8 +171,8 @@ function SideBar() {
               Mulagent AI
             </span>
 
-            <span className="text-xs font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full">
-              free
+            <span className="text-xs font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full capitalize">
+              {userData?.plan || "free"}
             </span>
 
             <button
@@ -236,10 +245,16 @@ function SideBar() {
                   <p className="text-sm font-medium text-white truncate">
                     {userData?.name || "User"}
                   </p>
-                  <p className="text-xs text-zinc-500 truncate">free plan</p>
+                  <p className="text-xs text-zinc-500 truncate capitalize">
+                    {userData?.plan || "free"} plan • {userData?.credits ?? 0} cr
+                  </p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button className="flex items-center justify-center w-7 h-7 rounded text-yellow-500 hover:bg-zinc-800 transition cursor-pointer">
+                  <button
+                    title="Subscription & Billing"
+                    onClick={() => dispatch(openBillingDrawer())}
+                    className="flex items-center justify-center w-7 h-7 rounded text-yellow-500 hover:bg-zinc-800 transition cursor-pointer"
+                  >
                     <Coins size={16} />
                   </button>
                   <button
