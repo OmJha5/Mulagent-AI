@@ -5,6 +5,7 @@
   "main": "index.ts",
   "scripts": {
     "dev": "node --experimental-strip-types --watch index.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
@@ -15,7 +16,8 @@
     "dotenv": "^18.0.8",
     "express": "^5.3.0",
     "mongoose": "^9.11.2",
-    "razorpay": "^2.9.8"
+    "razorpay": "^2.9.8",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

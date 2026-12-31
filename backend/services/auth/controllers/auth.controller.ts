@@ -125,24 +125,34 @@ export const updateUserPlan = async (req: Request, res: Response) => {
       });
     }
 
-    const { userId, plan, credits } = validation.data;
+    const { userId, orderId, plan, credits } = validation.data;
 
-    const user = await User.findById(userId);
+    // The order filter guards the entire update. $addToSet alone would still
+    // let a repeated confirmation increment credits and extend the plan.
+    const granted = await User.findOneAndUpdate(
+      { _id: userId, creditedOrderIds: { $ne: orderId } },
+      {
+        $addToSet: { creditedOrderIds: orderId },
+        $inc: { credits, totalCredits: credits },
+        $set: {
+          plan,
+          planExpiresAt: new Date(
+            Date.now() + authConfig.planValidityDays * 24 * 60 * 60 * 1000,
+          ),
+        },
+      },
+      { returnDocument: "after" },
+    );
+    // A retry can arrive after MongoDB succeeded but before Redis was updated.
+    // Reload the current balance so the retry can refresh the session safely.
+    const user = granted ?? (await User.findById(userId));
     if (!user) {
       return res
         .status(404)
         .json({ success: false, message: "User not found" });
     }
 
-    user.plan = plan;
-    user.credits = user.credits + credits;
-    user.totalCredits = user.totalCredits + credits;
-    user.planExpiresAt = new Date(
-      Date.now() + authConfig.planValidityDays * 24 * 60 * 60 * 1000,
-    );
-    await user.save();
-
-    // Update active Redis session if the user is currently logged in
+    // The gateway serves /api/getCurrentUser directly from this session.
     const sessionId = await redis.get(`user-session:${user._id}`);
     if (sessionId) {
       const existingSessionStr = await redis.get(`session:${sessionId}`);

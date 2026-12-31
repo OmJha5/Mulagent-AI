@@ -14,6 +14,7 @@ export interface IUser extends Document {
   plan: AllowedPlan;
   credits: number;
   totalCredits: number;
+  creditedOrderIds: string[];
   planExpiresAt?: Date | null;
 }
 
@@ -29,8 +30,11 @@ const userSchema = new mongoose.Schema<IUser>(
       enum: allowedPlans,
       default: authConfig.defaultPlan,
     },
+    // Agent usage reduces credits. totalCredits tracks all grants, including free credits.
     credits: { type: Number, default: authConfig.defaultCredits },
     totalCredits: { type: Number, default: authConfig.defaultCredits },
+    // Keep the order history available for grant checks but out of normal profile queries.
+    creditedOrderIds: { type: [String], default: [], select: false },
     planExpiresAt: { type: Date, default: null },
   },
   { timestamps: true },

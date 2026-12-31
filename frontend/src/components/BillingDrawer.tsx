@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Coins, Crown, Loader2, Sparkles, X, Zap } from "lucide-react";
@@ -5,7 +6,10 @@ import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { closeBillingDrawer } from "@/redux/billingSlice";
 import { updateUserCredits } from "@/redux/userSlice";
 import { createOrder } from "@/features/createOrder";
-import { verifyPayment } from "@/features/verifyPayment";
+import {
+  verifyPayment,
+  type IVerifyPaymentResponse,
+} from "@/features/verifyPayment";
 import getCurrentUser from "@/features/getCurrentUser";
 import {
   billingDrawerMotionConfig,
@@ -30,7 +34,7 @@ export const BillingDrawer: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Use API plans if loaded, otherwise fallback to predefined defaults
+  // Fallback plans are for display only. Billing sets the price for each order.
   const plans = apiPlans && apiPlans.length > 0 ? apiPlans : defaultPlans;
 
   const currentPlanId = (userData?.plan || "free").toLowerCase();
@@ -50,6 +54,22 @@ export const BillingDrawer: React.FC = () => {
     dispatch(closeBillingDrawer());
   };
 
+  const showPayment = async (payment: IVerifyPaymentResponse) => {
+    // Read the full balance because the payment response only gives the grant.
+    const user = await getCurrentUser();
+    if (!user) {
+      setSuccessMessage(
+        "Payment confirmed. Refresh the page to see your updated balance.",
+      );
+      return;
+    }
+    dispatch(updateUserCredits(user));
+    setSuccessMessage(
+      `Payment confirmed! ${payment.plan.toUpperCase()} plan · ${payment.credits} credits added.`,
+    );
+    setTimeout(handleClose, 2500);
+  };
+
   const handleUpgrade = async (planId: PlanId) => {
     if (!userData) {
       setErrorMessage("Please login to purchase a subscription plan.");
@@ -61,24 +81,26 @@ export const BillingDrawer: React.FC = () => {
     setProcessingPlanId(planId);
 
     try {
-      // 1. Create order on backend
-      const data = await createOrder(planId);
-      if (!data?.order) {
-        throw new Error(data?.message || "Failed to initialize payment order.");
-      }
-
-      // 2. Ensure Razorpay checkout script is loaded
+      // Avoid creating an order if the browser cannot open checkout.
       const isScriptLoaded = await loadRazorpayScript();
       if (!isScriptLoaded || !window.Razorpay) {
-        throw new Error(
-          "Razorpay SDK failed to load. Please check your internet connection.",
-        );
+        throw new Error("Razorpay SDK failed to load");
       }
 
-      const razorpayKey =
-        import.meta.env.VITE_RAZORPAY_KEY_ID || "your_razorpay_key_id";
+      const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID;
+      if (!razorpayKey) throw new Error("Razorpay checkout is not configured.");
 
-      // 3. Configure Razorpay options
+      const data = await createOrder(planId);
+      // A retry can recover a captured payment. Skip the second checkout.
+      if (data.status === "paid") {
+        await showPayment(data);
+        setProcessingPlanId(null);
+        return;
+      }
+      if (!data.order) {
+        throw new Error(data.message || "Failed to initialize payment order.");
+      }
+
       const options: RazorpayOptions = {
         key: razorpayKey,
         amount: data.order.amount,
@@ -96,58 +118,35 @@ export const BillingDrawer: React.FC = () => {
         handler: async (response: RazorpaySuccessResponse) => {
           try {
             setProcessingPlanId(planId);
-            const verifyRes = await verifyPayment(response);
-            if (verifyRes.success) {
-              setSuccessMessage(
-                `Payment successful! Upgraded to ${verifyRes.plan.toUpperCase()} with ${verifyRes.credits} credits.`,
-              );
-
-              // Update Redux state immediately
-              dispatch(
-                updateUserCredits({
-                  plan: verifyRes.plan,
-                  credits: verifyRes.credits,
-                }),
-              );
-
-              // Refetch latest user session to guarantee full database/Redis sync
-              const refreshedUser = await getCurrentUser();
-              if (refreshedUser) {
-                dispatch(updateUserCredits(refreshedUser));
-              }
-
-              // Auto-dismiss after 2.5 seconds
-              setTimeout(() => {
-                handleClose();
-              }, 2500);
-            }
-          } catch (verifyError) {
-            console.error("Payment verification error:", verifyError);
+            const payment = await verifyPayment(response);
+            await showPayment(payment);
+          } catch (error) {
             setErrorMessage(
-              verifyError instanceof Error
-                ? verifyError.message
-                : "Payment verification failed. Please contact support.",
+              (isAxiosError(error) && error.response?.data?.message) ||
+                "Payment confirmation is pending. Check your balance before paying again.",
             );
           } finally {
             setProcessingPlanId(null);
           }
         },
         modal: {
+          // Closing the modal leaves the order available for a later retry.
           ondismiss: () => {
             setProcessingPlanId(null);
           },
         },
       };
 
-      // 4. Open Razorpay checkout modal
       const razorpay = new window.Razorpay(options);
       razorpay.open();
     } catch (error) {
-      console.error("Order creation failed:", error);
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "An unexpected error occurred while starting checkout.",
+        isAxiosError(error)
+          ? error.response?.data?.message ||
+              "Could not reach the billing service."
+          : error instanceof Error
+            ? error.message
+            : "Could not start checkout.",
       );
       setProcessingPlanId(null);
     }

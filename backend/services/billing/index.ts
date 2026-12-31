@@ -8,8 +8,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8004;
 
-app.use(express.json());
-
+// The router selects the body parser so webhook signatures can be verified.
 app.use("/", billingRoutes);
 
 app.get("/health", (_req: Request, res: Response) => {

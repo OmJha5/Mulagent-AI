@@ -56,6 +56,8 @@ export type PaymentStatus = (typeof paymentStatuses)[number];
 
 export const billingConfig = {
   currency: "INR",
+  // Limits checkout reuse only. Older orders can still receive capture events.
+  orderReuseWindowMs: 15 * 60 * 1000,
   defaultReceiptPrefix: "receipt",
   internalSecretHeader: "x-internal-secret",
 } as const;

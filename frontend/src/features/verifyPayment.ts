@@ -2,23 +2,20 @@ import { api } from "@/utils/axios";
 import type { RazorpaySuccessResponse } from "@/utils/razorpay";
 
 export interface IVerifyPaymentResponse {
-  success: boolean;
+  success: true;
+  status: "paid";
   message: string;
   plan: string;
+  /** Credits granted by this order. Read the remaining balance from the user session. */
   credits: number;
 }
 
 export const verifyPayment = async (
   payload: RazorpaySuccessResponse,
 ): Promise<IVerifyPaymentResponse> => {
-  try {
-    const { data } = await api.post<IVerifyPaymentResponse>(
-      "/api/billing/verify",
-      payload,
-    );
-    return data;
-  } catch (error) {
-    console.error("Failed to verify payment:", error);
-    throw error;
-  }
+  const { data } = await api.post<IVerifyPaymentResponse>(
+    "/api/billing/verify",
+    payload,
+  );
+  return data;
 };

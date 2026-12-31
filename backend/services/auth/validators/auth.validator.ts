@@ -15,6 +15,8 @@ export const objectIdSchema = z
 
 export const updatePaymentSchema = z.object({
   userId: objectIdSchema,
+  // All payment attempts for one purchase share the same Razorpay order ID.
+  orderId: z.string().trim().min(1),
   plan: z.enum(allowedPlans, {
     message: `Invalid plan. Allowed plans: ${allowedPlans.join(", ")}`,
   }),

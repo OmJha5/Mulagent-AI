@@ -54,6 +54,16 @@ app.get(
   }),
 );
 
+// Keep this route ahead of session authentication. Billing authenticates
+// Razorpay by checking the signature against the unmodified request bytes.
+app.post(
+  "/api/billing/webhook",
+  proxy(process.env.BILLING_SERVICE_URL!, {
+    parseReqBody: false,
+    proxyReqPathResolver: () => "/webhook",
+  }),
+);
+
 app.use(
   "/api/billing",
   protect,

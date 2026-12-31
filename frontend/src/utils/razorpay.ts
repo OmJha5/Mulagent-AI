@@ -56,7 +56,11 @@ export const loadRazorpayScript = (): Promise<boolean> => {
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
     script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
+    script.onerror = () => {
+      // Remove the failed tag so a retry starts a new download.
+      script.remove();
+      resolve(false);
+    };
     document.body.appendChild(script);
   });
 };

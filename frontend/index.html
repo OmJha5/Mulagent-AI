@@ -8,7 +8,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <!-- Billing loads Razorpay on demand so checkout never blocks app startup. -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
