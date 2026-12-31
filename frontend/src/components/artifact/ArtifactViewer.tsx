@@ -33,7 +33,9 @@ function ArtifactViewer({
           key="artifact-preview"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: artifactMotionConfig.contentTransitionDuration }}
+          transition={{
+            duration: artifactMotionConfig.contentTransitionDuration,
+          }}
           className="w-full h-full bg-white"
         >
           <iframe
@@ -48,7 +50,9 @@ function ArtifactViewer({
           key={`artifact-code-${artifactId}-${activeFile.name}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: artifactMotionConfig.contentTransitionDuration }}
+          transition={{
+            duration: artifactMotionConfig.contentTransitionDuration,
+          }}
           className="w-full h-full"
         >
           <Editor

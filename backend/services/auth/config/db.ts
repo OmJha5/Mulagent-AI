@@ -1,10 +1,10 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
 export const connectToDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URL!);
-        console.log("Connected Auth service to MongoDB");
-    } catch (err) {
-        console.error(`Error in connecting to MongoDB ${JSON.stringify(err)}`);
-    }
+  try {
+    await mongoose.connect(process.env.MONGO_URL!);
+    console.log("Connected Auth service to MongoDB");
+  } catch (err) {
+    console.error(`Error in connecting to MongoDB ${JSON.stringify(err)}`);
+  }
 };

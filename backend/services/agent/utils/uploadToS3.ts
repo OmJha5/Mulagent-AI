@@ -1,4 +1,7 @@
-import { PutObjectCommand, type PutObjectCommandInput } from "@aws-sdk/client-s3";
+import {
+  PutObjectCommand,
+  type PutObjectCommandInput,
+} from "@aws-sdk/client-s3";
 import { s3 } from "../config/s3.ts";
 import "dotenv/config";
 

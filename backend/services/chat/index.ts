@@ -22,4 +22,3 @@ app.listen(PORT, () => {
   connectToDB();
   console.log(`Chat service is running on port ${PORT}`);
 });
-

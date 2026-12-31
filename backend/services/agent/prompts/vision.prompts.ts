@@ -16,4 +16,3 @@ Rules:
 User Request:
 ${userPrompt}
 `;
-

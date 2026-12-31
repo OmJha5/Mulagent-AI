@@ -26,7 +26,8 @@ function MessageList() {
                 How can I assist you today?
               </p>
               <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed max-w-sm">
-                Ask anything — write code, brainstorm ideas, analyze concepts, or solve complex problems.
+                Ask anything — write code, brainstorm ideas, analyze concepts,
+                or solve complex problems.
               </p>
             </div>
 

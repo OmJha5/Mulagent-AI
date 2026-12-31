@@ -3,11 +3,7 @@ import {
   artifactLanguageByExtension,
   artifactPreviewFile,
 } from "@/constants/constants";
-import type {
-  IArtifact,
-  IArtifactFile,
-  IMessage,
-} from "@/redux/messageSlice";
+import type { IArtifact, IArtifactFile, IMessage } from "@/redux/messageSlice";
 
 export const detectLanguage = (fileName = ""): string => {
   const normalized = fileName.trim().toLowerCase();

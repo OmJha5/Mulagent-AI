@@ -16,16 +16,16 @@ const getUserIdFromHeader = (req: Request): string | null => {
   return null;
 };
 
-export const createConversation = async (
-  req: Request,
-  res: Response,
-) => {
+export const createConversation = async (req: Request, res: Response) => {
   try {
     const userId = getUserIdFromHeader(req);
     if (!userId) {
       return res
         .status(401)
-        .json({ success: false, message: "Unauthorized: Missing x-user-id header" });
+        .json({
+          success: false,
+          message: "Unauthorized: Missing x-user-id header",
+        });
     }
 
     const validatedData = createConversationSchema.parse(req.body || {});
@@ -44,7 +44,10 @@ export const createConversation = async (
       return res.status(400).json({
         success: false,
         message: "Validation error",
-        errors: error.issues.map((i) => ({ field: i.path.join("."), message: i.message })),
+        errors: error.issues.map((i) => ({
+          field: i.path.join("."),
+          message: i.message,
+        })),
       });
     }
 
@@ -56,16 +59,16 @@ export const createConversation = async (
   }
 };
 
-export const getConversations = async (
-  req: Request,
-  res: Response,
-) => {
+export const getConversations = async (req: Request, res: Response) => {
   try {
     const userId = getUserIdFromHeader(req);
     if (!userId) {
       return res
         .status(401)
-        .json({ success: false, message: "Unauthorized: Missing x-user-id header" });
+        .json({
+          success: false,
+          message: "Unauthorized: Missing x-user-id header",
+        });
     }
 
     const conversations = await Conversation.find({ userId })
@@ -85,16 +88,16 @@ export const getConversations = async (
   }
 };
 
-export const updateConversation = async (
-  req: Request,
-  res: Response,
-) => {
+export const updateConversation = async (req: Request, res: Response) => {
   try {
     const userId = getUserIdFromHeader(req);
     if (!userId) {
       return res
         .status(401)
-        .json({ success: false, message: "Unauthorized: Missing x-user-id header" });
+        .json({
+          success: false,
+          message: "Unauthorized: Missing x-user-id header",
+        });
     }
 
     // ID must come from route params (:id)
@@ -123,7 +126,10 @@ export const updateConversation = async (
       return res.status(400).json({
         success: false,
         message: "Validation error",
-        errors: error.issues.map((i) => ({ field: i.path.join("."), message: i.message })),
+        errors: error.issues.map((i) => ({
+          field: i.path.join("."),
+          message: i.message,
+        })),
       });
     }
 
@@ -135,16 +141,16 @@ export const updateConversation = async (
   }
 };
 
-export const deleteConversation = async (
-  req: Request,
-  res: Response,
-) => {
+export const deleteConversation = async (req: Request, res: Response) => {
   try {
     const userId = getUserIdFromHeader(req);
     if (!userId) {
       return res
         .status(401)
-        .json({ success: false, message: "Unauthorized: Missing x-user-id header" });
+        .json({
+          success: false,
+          message: "Unauthorized: Missing x-user-id header",
+        });
     }
 
     // ID must come from route params (:id)
@@ -174,7 +180,10 @@ export const deleteConversation = async (
       return res.status(400).json({
         success: false,
         message: "Validation error",
-        errors: error.issues.map((i) => ({ field: i.path.join("."), message: i.message })),
+        errors: error.issues.map((i) => ({
+          field: i.path.join("."),
+          message: i.message,
+        })),
       });
     }
 

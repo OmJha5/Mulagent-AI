@@ -5,10 +5,7 @@ import {
   updateConversation,
   deleteConversation,
 } from "../controllers/conversation.controller.ts";
-import {
-  saveMessage,
-  getMessages,
-} from "../controllers/message.controller.ts";
+import { saveMessage, getMessages } from "../controllers/message.controller.ts";
 
 const router = express.Router();
 

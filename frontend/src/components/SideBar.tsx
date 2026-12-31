@@ -246,7 +246,8 @@ function SideBar() {
                     {userData?.name || "User"}
                   </p>
                   <p className="text-xs text-zinc-500 truncate capitalize">
-                    {userData?.plan || "free"} plan • {userData?.credits ?? 0} cr
+                    {userData?.plan || "free"} plan • {userData?.credits ?? 0}{" "}
+                    cr
                   </p>
                 </div>
                 <div className="flex items-center gap-1">

@@ -8,12 +8,12 @@ export default tseslint.config(
     rules: {
       "@typescript-eslint/no-unused-vars": [
         "warn",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
-      "@typescript-eslint/consistent-type-imports": "warn"
-    }
+      "@typescript-eslint/consistent-type-imports": "warn",
+    },
   },
   {
-    ignores: ["node_modules/", "dist/"]
-  }
+    ignores: ["node_modules/", "dist/"],
+  },
 );

@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import {
-  artifactMotionConfig,
-  artifactPanelSize,
-} from "@/constants/constants";
+import { artifactMotionConfig, artifactPanelSize } from "@/constants/constants";
 import { useAppSelector } from "@/redux/store";
 import ArtifactCollapsedStrip from "@/components/artifact/ArtifactCollapsedStrip";
 import ArtifactPanelBody from "@/components/artifact/ArtifactPanelBody";

@@ -36,7 +36,8 @@ export const BillingDrawer: React.FC = () => {
   const currentPlanId = (userData?.plan || "free").toLowerCase();
   const currentTier = planTierOrder[currentPlanId] ?? 0;
   const currentCredits = userData?.credits ?? 0;
-  const totalCredits = userData?.totalCredits ?? (currentPlanId === "free" ? 100 : 500);
+  const totalCredits =
+    userData?.totalCredits ?? (currentPlanId === "free" ? 100 : 500);
 
   const creditsPercent = Math.min(
     100,

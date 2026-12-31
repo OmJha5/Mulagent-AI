@@ -37,7 +37,9 @@ function ChatInput() {
         dispatch(setSelectedConversation(conversation));
       }
 
-      dispatch(addMessage({ role: messageRole.user, content: promptText, images: [] }));
+      dispatch(
+        addMessage({ role: messageRole.user, content: promptText, images: [] }),
+      );
 
       const data = await sendPrompt({
         prompt: promptText,

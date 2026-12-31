@@ -46,4 +46,3 @@ function ArtifactFileTabs({
 }
 
 export default ArtifactFileTabs;
-

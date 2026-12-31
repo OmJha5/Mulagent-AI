@@ -31,4 +31,3 @@ Formatting:
 - Never generate large walls of text.
 `;
 };
-

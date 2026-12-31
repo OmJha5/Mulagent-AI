@@ -48,4 +48,3 @@ export const parseGeneratedProject = (
     throw new Error("Invalid JSON output from coding model");
   }
 };
-

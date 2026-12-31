@@ -26,10 +26,7 @@ export const updatePaymentSchema = z.object({
 
 export const deductCreditsSchema = z.object({
   userId: objectIdSchema,
-  agent: z.enum(
-    Object.keys(agentCreditCosts) as [AgentType, ...AgentType[]],
-    {
-      message: `Invalid agent. Allowed agents: ${Object.keys(agentCreditCosts).join(", ")}`,
-    },
-  ),
+  agent: z.enum(Object.keys(agentCreditCosts) as [AgentType, ...AgentType[]], {
+    message: `Invalid agent. Allowed agents: ${Object.keys(agentCreditCosts).join(", ")}`,
+  }),
 });
