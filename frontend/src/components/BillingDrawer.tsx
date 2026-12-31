@@ -248,7 +248,7 @@ export const BillingDrawer: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: billingDrawerMotionConfig.duration }}
-            className="fixed right-0 top-0 z-50 h-screen w-full sm:w-[420px] bg-[#0f1117] border-l border-zinc-800/80 shadow-2xl flex flex-col overflow-hidden text-zinc-100"
+            className="fixed right-0 top-0 z-50 h-screen w-full sm:w-105 bg-[#0f1117] border-l border-zinc-800/80 shadow-2xl flex flex-col overflow-hidden text-zinc-100"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-5 border-b border-zinc-800/80 bg-[#0d0f14]/80 backdrop-blur-md">
@@ -287,7 +287,7 @@ export const BillingDrawer: React.FC = () => {
             )}
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-5 [scrollbar-width:thin]">
+            <div className="flex-1 overflow-y-auto p-5 space-y-5 scrollbar-thin">
               {/* Current Status Card */}
               <div className="rounded-2xl bg-linear-to-b from-zinc-800/40 to-zinc-900/60 border border-zinc-800 p-5 shadow-inner">
                 <div className="flex justify-between items-center">
@@ -345,7 +345,7 @@ export const BillingDrawer: React.FC = () => {
                       key={plan.id}
                       className={`rounded-2xl p-5 border transition-all duration-200 relative ${
                         isCurrent
-                          ? "bg-indigo-500/[0.04] border-indigo-500/40 shadow-lg shadow-indigo-500/5 ring-1 ring-indigo-500/30"
+                          ? "bg-indigo-500/4 border-indigo-500/40 shadow-lg shadow-indigo-500/5 ring-1 ring-indigo-500/30"
                           : "bg-zinc-900/40 hover:bg-zinc-900/70 border-zinc-800"
                       }`}
                     >
