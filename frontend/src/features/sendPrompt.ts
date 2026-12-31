@@ -9,6 +9,7 @@ export interface ISendPromptPayload {
 
 export interface ISendPromptResponse {
   botResponse: string;
+  remainingCredits?: number;
   images?: string[];
   artifacts?: IArtifact[];
 }

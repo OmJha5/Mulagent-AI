@@ -86,10 +86,14 @@ export const visionAgent = async (state: AgentState) => {
     );
 
     // Deduct credits ONLY after image was generated and uploaded to S3!
-    await deductCredits(state.userId, agentLabel.vision);
+    const { remainingCredits } = await deductCredits(
+      state.userId,
+      agentLabel.vision,
+    );
 
     return {
       ...state,
+      remainingCredits,
       aiResponse: `![Generated Image](${downloadUrl})
 
 📥 [Download Image](${downloadUrl})

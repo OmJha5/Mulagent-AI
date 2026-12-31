@@ -10,10 +10,14 @@ export const searchAgent = async (state: AgentState) => {
     });
 
     // Deduct credits ONLY after search succeeded!
-    await deductCredits(state.userId, agentLabel.search);
+    const { remainingCredits } = await deductCredits(
+      state.userId,
+      agentLabel.search,
+    );
 
     return {
       ...state,
+      remainingCredits,
       searchResults: results.results,
       searchImages: results.images,
     };

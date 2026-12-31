@@ -57,10 +57,14 @@ export const codingAgent = async (state: AgentState) => {
       }
 
       // Deduct credits ONLY after code generation & JSON parsing succeeded
-      await deductCredits(state.userId, agentLabel.coding);
+      const { remainingCredits } = await deductCredits(
+        state.userId,
+        agentLabel.coding,
+      );
 
       return {
         ...state,
+        remainingCredits,
         aiResponse: "Code Generated Successfully.",
         artifacts: [
           {
@@ -78,10 +82,14 @@ export const codingAgent = async (state: AgentState) => {
     const data = extractMessageText(res.content);
 
     // Deduct credits on markdown explanation success
-    await deductCredits(state.userId, agentLabel.coding);
+    const { remainingCredits } = await deductCredits(
+      state.userId,
+      agentLabel.coding,
+    );
 
     return {
       ...state,
+      remainingCredits,
       aiResponse: data,
       artifacts: [],
     };

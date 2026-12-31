@@ -18,6 +18,7 @@ export const agentState = Annotation.Root({
   agent: Annotation<string>(),
   conversationId: Annotation<string>(),
   userId: Annotation<string>(),
+  remainingCredits: Annotation<number | undefined>(),
   searchResults: Annotation<string[]>(),
   searchImages: Annotation<string[]>(),
   artifacts: Annotation<IArtifact[]>(),

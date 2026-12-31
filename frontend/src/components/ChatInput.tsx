@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import sendPrompt from "@/features/sendPrompt";
 import { addMessage, setArtifacts } from "@/redux/messageSlice";
+import { updateUserCredits } from "@/redux/userSlice";
 import { createConversation } from "@/features/createConversations";
 import {
   addConversation,
@@ -48,6 +49,10 @@ function ChatInput() {
       });
 
       if (data) {
+        if (typeof data.remainingCredits === "number") {
+          dispatch(updateUserCredits({ credits: data.remainingCredits }));
+        }
+
         if (data.artifacts && data.artifacts.length > 0) {
           dispatch(setArtifacts(data.artifacts));
         }

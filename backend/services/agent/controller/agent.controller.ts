@@ -67,6 +67,7 @@ export const agent = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       botResponse: aiResponse,
+      remainingCredits: result.remainingCredits,
       images: result.searchImages || [],
       artifacts: result.artifacts || [],
     });

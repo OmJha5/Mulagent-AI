@@ -72,7 +72,7 @@ function SideBar() {
       dispatch(setConversations(data));
     };
     getConv();
-  }, [dispatch, userData]);
+  }, [dispatch, userData?.userId]);
 
   if (collapsed) {
     return (

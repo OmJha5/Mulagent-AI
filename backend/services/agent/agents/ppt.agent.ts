@@ -40,10 +40,14 @@ export const pptAgent = async (state: AgentState) => {
     );
 
     // Deduct credits ONLY after PPT generation and S3 upload succeeded!
-    await deductCredits(state.userId, agentLabel.ppt);
+    const { remainingCredits } = await deductCredits(
+      state.userId,
+      agentLabel.ppt,
+    );
 
     return {
       ...state,
+      remainingCredits,
       aiResponse: `# ✅ Presentation Generated
 
 **${data.title}**

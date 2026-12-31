@@ -58,13 +58,16 @@ export const chatAgent = async (state: AgentState) => {
 
     const response = await llm.invoke(history);
 
-    // Deduct credits on success (if search already ran, search already paid)
-    if (!state.searchResults || state.searchResults.length === 0) {
-      await deductCredits(state.userId, agentLabel.chat);
+    // Skip the Chat charge if Search already returned a balance, including zero.
+    let remainingCredits = state.remainingCredits;
+    if (remainingCredits === undefined) {
+      const deduction = await deductCredits(state.userId, agentLabel.chat);
+      remainingCredits = deduction.remainingCredits;
     }
 
     return {
       ...state,
+      remainingCredits,
       aiResponse: extractMessageText(response.content),
     };
   } catch (error) {

@@ -40,10 +40,14 @@ export const pdfAgent = async (state: AgentState) => {
     );
 
     // Deduct credits ONLY after PDF generation and S3 upload succeeded!
-    await deductCredits(state.userId, agentLabel.pdf);
+    const { remainingCredits } = await deductCredits(
+      state.userId,
+      agentLabel.pdf,
+    );
 
     return {
       ...state,
+      remainingCredits,
       aiResponse: `# PDF Generated
 
 **${data.title}**
